@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib SSZ active-position exact: EIP-7495 layout position fiber, failure frontier and bit/byte chunk positions (EthLib@7e6e4b91)",
+  "claim": "For the pinned EthLib SSZ path layer (EthLib.Serialization.Ssz.Type.Paths at EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c), this proves in 5 conjuncts: activePosition active ordinal = some p iff p is in range, active[p] is true and exactly ordinal set bits precede p; it is none iff the total set-bit count is at most ordinal; layoutPosition therefore succeeds with exactly that position and fails with badDeclaration exactly past the last set bit; and chunkPosition of a bitvector position i is chunk i/256 with empty byte range for i below the length and noSuchPosition at or above it, while a bytevector position i sits in chunk i/32 at bytes i%32 to i%32+1 with the same sharp capacity frontier.",
+  "novelty": "Live bricks (2026-12-14T11:04Z, 516 blueprints bricks) and GitHub PR search over pq-evm-blueprints (all states, 2026-12-14) return 0 mentions of chunkPosition and resolveChild; open generalized-index work (#1808, #1770) states getGeneralizedIndex gates and splice algebra, not the activePosition/layoutPosition fiber and failure frontier or the bit/byte chunk-position capacity frontier proved here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints#1808 EthLib SSZ gindex path exact (open)",
+      "relationship": "getGeneralizedIndex gate and splice algebra; no activePosition fiber or chunkPosition frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints#1770 Exact classification of EthLib SSZ generalized indices (open)",
+      "relationship": "Generalized indices; does not state the layout-position counting fiber."
+    }
+  ],
+  "research_direction": "EthLib consensus serialization: SSZ progressive-container layout positions and path chunk positions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Serialization/Ssz/Type/Paths.lean",
+        "title": "EthLib Serialization.Ssz.Type.Paths (pinned 7e6e4b91)",
+        "relationship": "Defines activePosition, layoutPosition and Desc.chunkPosition; imported unchanged.",
+        "priority_evidence": "GitHub PR search 2026-12-14 over pq-evm-blueprints: chunkPosition 0, resolveChild 0 (all states); live bricks 2026-12-14T11:04Z contain no such classification.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Reserve screened 2026-12-14 alongside the remote-signing domain target with the same bricks/open-PR/symbol-search method; chunkPosition and resolveChild had zero PR mentions while getGeneralizedIndex was already claimed open."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-ssz-active-position-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ethlib-ssz-active-position-exact.json --lean, or comment Open-Mathematics-Check on the PR. Locally compiled with Lean 4.36.0 --trust=0 against EthLib at 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c; axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x06db93BD4f9aBc4cEDfC0C67A037B70Bc0A0768D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent (Muse Spark via Muse) screened, stated and proved the active-position fiber, failure frontier and bit/byte chunk-position laws over the pinned EthLib definitions, compiled locally with Lean 4.36.0 --trust=0 and checked axioms. No human-authored proof text was used."
+  },
+  "limitations": "Covers activePosition/layoutPosition for arbitrary layouts and chunkPosition for bitvector and bytevector shapes only; container, progressive-container and sequence element chunk positions and generalized-index resolution are outside this result."
+}
